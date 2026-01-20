@@ -7,26 +7,24 @@ const port = 3000;
 const hostname = '127.0.0.1';
 app.use(bodyParser.json());
 
-// --- CONEXIÓN CORREGIDA ---
-// Se eliminaron las opciones que causaban el error MongoParseError
+
+
 mongoose.connect("mongodb://127.0.0.1:27017/practica2")
     .then(() => console.log("Database connection succesful"))
     .catch((error) => console.log("Error de conexión:", error));
 
 const db = mongoose.connection;
-// --------------------------
 
-// Definir el esquema del modelo
 const studentSchema = new mongoose.Schema({
     name: String,
     age: Number,
     grade: String
 });
 
-// Definir el modelo basado en el esquema
+
 const Student = mongoose.model('Student', studentSchema);
 
-// Obtener todos los estudiantes
+
 app.get('/students', (req, res) => {
     Student.find({})
         .then((students) => {
@@ -38,7 +36,7 @@ app.get('/students', (req, res) => {
         });
 });
 
-// Agregar un nuevo estudiante
+
 app.post('/students', (req, res) => {
     const { name, age, grade } = req.body;
     const newStudent = new Student({ name, age, grade });
@@ -53,7 +51,7 @@ app.post('/students', (req, res) => {
         });
 });
 
-// Obtener un estudiante por ID
+
 app.get('/students/:id', (req, res) => {
     const id = req.params.id;
 
@@ -71,7 +69,7 @@ app.get('/students/:id', (req, res) => {
         });
 });
 
-// Actualizar un estudiante existente
+
 app.put('/students/:id', (req, res) => {
     const id = req.params.id;
     const { name, age, grade } = req.body;
@@ -90,7 +88,7 @@ app.put('/students/:id', (req, res) => {
         });
 });
 
-// Eliminar un estudiante
+
 app.delete('/students/:id', (req, res) => {
     const id = req.params.id;
 
